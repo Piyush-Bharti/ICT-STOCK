@@ -1,0 +1,257 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 5%;
+    --foreground: 0 0% 100%;
+
+    --card: 0 0% 8%;
+    --card-foreground: 0 0% 100%;
+
+    --popover: 0 0% 8%;
+    --popover-foreground: 0 0% 100%;
+
+    --primary: 48 100% 50%;
+    --primary-foreground: 0 0% 0%;
+
+    --secondary: 0 0% 11%;
+    --secondary-foreground: 0 0% 80%;
+
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 65%;
+
+    --accent: 48 100% 50%;
+    --accent-foreground: 0 0% 0%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 120 100% 50%;
+    --success-foreground: 0 0% 0%;
+
+    --warning: 39 100% 50%;
+    --warning-foreground: 0 0% 0%;
+
+    --border: 48 100% 50% / 0.2;
+    --input: 48 100% 50% / 0.3;
+    --ring: 48 100% 50%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 0% / 0.5;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 48 100% 50%;
+    --sidebar-primary-foreground: 0 0% 0%;
+    --sidebar-accent: 48 100% 50% / 0.2;
+    --sidebar-accent-foreground: 48 100% 50%;
+    --sidebar-border: 48 100% 50% / 0.2;
+    --sidebar-ring: 48 100% 50%;
+
+    --glass-bg: 0 0% 100% / 0.05;
+    --glass-border: 48 100% 50% / 0.2;
+    --gold-glow: 0 20px 60px rgba(255, 215, 0, 0.2);
+    --gold-glow-strong: 0 10px 30px rgba(255, 215, 0, 0.4);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, hsl(0 0% 0%) 0%, hsl(0 0% 10%) 50%, hsl(0 0% 18%) 100%);
+    color: hsl(var(--foreground));
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    background: hsl(var(--glass-bg));
+    backdrop-filter: blur(10px);
+    border: 1px solid hsl(var(--glass-border));
+    border-radius: var(--radius);
+  }
+
+  .gold-text {
+    color: hsl(var(--primary));
+  }
+
+  .gold-border {
+    border-color: hsl(var(--glass-border));
+  }
+
+  .badge-status {
+    @apply px-3 py-1 rounded-full text-xs font-semibold;
+  }
+
+  .badge-approved {
+    @apply badge-status;
+    background: hsl(120 100% 50% / 0.2);
+    color: hsl(var(--success));
+  }
+
+  .badge-pending {
+    @apply badge-status;
+    background: hsl(39 100% 50% / 0.2);
+    color: hsl(var(--warning));
+  }
+
+  .badge-rejected {
+    @apply badge-status;
+    background: hsl(0 84% 60% / 0.2);
+    color: hsl(var(--destructive));
+  }
+
+  .badge-role {
+    @apply badge-status;
+    background: hsl(48 100% 50% / 0.2);
+    color: hsl(var(--primary));
+  }
+
+  .form-input {
+    @apply w-full px-4 py-3 rounded-md text-sm transition-all duration-300;
+    background: hsl(0 0% 100% / 0.1);
+    border: 1px solid hsl(var(--input));
+    color: hsl(var(--foreground));
+  }
+
+  .form-input:focus {
+    outline: none;
+    border-color: hsl(var(--primary));
+    box-shadow: 0 0 10px hsl(48 100% 50% / 0.3);
+  }
+
+  .form-input::placeholder {
+    color: hsl(var(--muted-foreground));
+  }
+
+  .form-label {
+    @apply block text-sm font-medium mb-1;
+    color: hsl(var(--primary));
+  }
+
+  .btn-gold {
+    @apply px-6 py-3 rounded-md text-sm font-semibold uppercase tracking-wider transition-all duration-300 cursor-pointer;
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+    border: none;
+  }
+
+  .btn-gold:hover {
+    background: hsl(48 100% 45%);
+    box-shadow: var(--gold-glow-strong);
+    transform: translateY(-2px);
+  }
+
+  .btn-gold:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .btn-outline-gold {
+    @apply px-6 py-3 rounded-md text-sm font-semibold uppercase tracking-wider transition-all duration-300 cursor-pointer;
+    background: transparent;
+    color: hsl(var(--primary));
+    border: 2px solid hsl(var(--primary));
+  }
+
+  .btn-outline-gold:hover {
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+    box-shadow: var(--gold-glow);
+    transform: translateY(-2px);
+  }
+
+  .btn-approve {
+    @apply px-3 py-1.5 rounded-md text-xs font-semibold transition-all duration-300 cursor-pointer;
+    background: hsl(var(--success));
+    color: hsl(var(--success-foreground));
+    border: none;
+  }
+
+  .btn-approve:hover {
+    transform: translateY(-2px);
+  }
+
+  .btn-reject {
+    @apply px-3 py-1.5 rounded-md text-xs font-semibold transition-all duration-300 cursor-pointer;
+    background: hsl(var(--destructive));
+    color: hsl(var(--destructive-foreground));
+    border: none;
+  }
+
+  .btn-reject:hover {
+    transform: translateY(-2px);
+  }
+
+  .stat-card {
+    @apply p-6 rounded-xl text-center;
+    background: hsl(48 100% 50% / 0.1);
+    border: 1px solid hsl(48 100% 50% / 0.3);
+  }
+
+  .table-container {
+    @apply glass-panel p-6 overflow-x-auto;
+    border-radius: 10px;
+  }
+
+  .data-table {
+    @apply w-full;
+    border-collapse: collapse;
+  }
+
+  .data-table thead tr {
+    background: hsl(48 100% 50% / 0.1);
+  }
+
+  .data-table th {
+    @apply px-4 py-3 text-left text-sm font-semibold;
+    color: hsl(var(--primary));
+    border-bottom: 2px solid hsl(48 100% 50% / 0.3);
+  }
+
+  .data-table td {
+    @apply px-4 py-3 text-sm;
+    color: hsl(var(--secondary-foreground));
+    border-bottom: 1px solid hsl(0 0% 100% / 0.1);
+  }
+
+  .data-table tbody tr:hover {
+    background: hsl(48 100% 50% / 0.05);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-50px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(50px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 1s ease-in;
+}
+
+.animate-slide-left {
+  animation: slideInLeft 1s ease-out;
+}
+
+.animate-slide-right {
+  animation: slideInRight 1s ease-out;
+}
